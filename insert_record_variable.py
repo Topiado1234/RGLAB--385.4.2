@@ -1,0 +1,45 @@
+# Import library
+import mysql.connector as mydbconnection
+from mysql.connector import Error
+
+def connect(id, name, price, purchase_date):
+    conn = None
+
+    try:
+        # Establish a connection
+        conn = mydbconnection.connect(
+            database='usersdb',
+            user='root',
+            password='Akorede$13'
+        )
+        print('connection established')
+
+        cursor = conn.cursor()
+        
+        mySql_insert_query = """INSERT INTO Laptop (Id, Name, Price, Purchase_date)VALUES (%s, %s, %s, %s) """
+        record = (id, name, price, purchase_date) # putting the values in tuple for insertion into query
+        
+        # Execute the query with the record
+        cursor.execute(mySql_insert_query, record)
+        conn.commit()
+        print('Record successfully added to laptop table')
+        
+        
+        
+        
+        
+        print('cursor created')
+    
+    
+    
+    except Error as e:
+        print(f'❌ Error: {e}')
+
+    finally:
+        if  conn is not None and conn.is_connected():
+            conn.close()
+            print('🛑 Connection Closed')
+
+if __name__ == '__main__':
+    connect(23, 'MacBook Pro', 5000, '2026-01-01')
+    connect(24, 'Chromebook', 4500, '2026-01-01')
